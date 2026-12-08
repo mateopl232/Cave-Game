@@ -1,5 +1,5 @@
 CAVE GAME
-PROTOTIPO 0.1 — NOTAS DE CAMBIOS
+PROTOTIPO 0.1 — NOTAS DE CAMBIOS FECHA 08/12/2026
 
 1. Mundo y terreno
 - Creado un mundo de 512 × 512 studs.
