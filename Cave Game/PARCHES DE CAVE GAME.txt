@@ -410,3 +410,39 @@ Para cada nuevo bloque se documentará:
 - Scripts modificados.
 - Cambios técnicos realizados.
 - Pruebas y estado de implementación.
+
+
+# CAVE GAME — PROTOTIPO v0.1.3 09/12/2026
+## Actualización v0.1.3 · Texturas y sombras
+
+La versión **0.1.3** introduce mejoras visuales al prototipo de Cave Game, incorporando un nuevo bloque, texturas para los materiales y un sistema de sombras para dar mayor profundidad al mundo.
+
+### NUEVAS CARACTERÍSTICAS
+
+**1. Bloque de cristal (Glass)**
+- Se añade el bloque de cristal al juego.
+- Cuenta con transparencia.
+- Permite el paso de la luz.
+- No proyecta sombras.
+
+**2. Texturas de materiales**
+- Se incorporan texturas a los diferentes materiales del mundo.
+- Los bloques adquieren una apariencia más definida.
+- Se mejora la diferenciación visual entre los materiales.
+
+**3. Sistema de sombras**
+- Se habilitan las sombras dinámicas de Roblox para los bloques.
+- Los árboles y las estructuras pueden proyectar sombras sobre el terreno.
+- Los bloques sólidos proyectan sombras.
+- El cristal queda excluido de la proyección de sombras.
+
+### MEJORAS TÉCNICAS
+- Actualización del sistema de renderizado de bloques para gestionar la propiedad `CastShadow`.
+- Configuración de las propiedades de transparencia y opacidad de los materiales.
+- Ajustes en la iluminación del entorno.
+
+### ESTADO DE LA VERSIÓN
+
+La versión 0.1.3 representa un avance en la presentación visual del prototipo, mejorando la apariencia de los materiales y la iluminación del mundo.
+
+**Cave Game v0.1.3 — Texturas y sombras.**
