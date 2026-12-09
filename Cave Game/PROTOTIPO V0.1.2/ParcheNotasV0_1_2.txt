@@ -1,0 +1,299 @@
+# CAVE GAME
+## Development Notes
+
+Plataforma Roblox  
+Motor Roblox Studio  
+Proyecto Port de Cave Game  Minecraft clásico  
+Versión de referencia v0.1.2  
+Estado Desarrollo activo
+
+---
+
+## 1. Características generales
+
+El proyecto busca recrear la experiencia de las primeras versiones de Minecraft, especialmente la etapa conocida como Cave Game.
+
+Características actuales
+
+- Mundo de bloques tridimensionales.
+- Generación procedural del terreno.
+- Sistema de chunks.
+- Bloques de 4 × 4 × 4 studs.
+- Destrucción y colocación de bloques.
+- Generación de árboles.
+- Sistema de gravedad para determinados bloques.
+- Base de datos centralizada de bloques.
+- HUD implementada.
+
+## 2. Dimensiones del mundo
+
+ Parámetro  Valor 
+------
+ Tamaño del mundo  1480 × 1480 studs 
+ Tamaño de bloque  4 × 4 × 4 studs 
+ Bloques por lado  370 
+ Chunks por lado  24 
+ Tamaño del chunk  16 × 16 bloques 
+ Capas del terreno  64 
+ Altura máxima de construcción  256 bloques 
+ Distancia de renderizado  3 chunks 
+ Radio inicial de carga  1 chunk 
+
+El mundo utiliza una Baseplate de 1480 × 1 × 1480 studs centrada en las coordenadas del mundo.
+
+## 3. Generación del terreno
+
+El terreno se genera mediante capas
+
+ Coordenada Y  Bloque 
+------
+ 0–58  Stone 
+ 59  Mezcla de Dirt y Stone 
+ 60–62  Dirt 
+ 63  Grass 
+
+La capa mixta utiliza una probabilidad del 50 % para Dirt y Stone.
+
+La generación es determinista mediante una semilla, evitando que el terreno cambie aleatoriamente entre cargas.
+
+## 4. Sistema de bloques
+
+Los bloques se gestionan mediante `BlockDatabase`, que centraliza sus identificadores, nombres y propiedades.
+
+Cada bloque dispone de información como
+
+- ID.
+- Nombre.
+- Crafting.
+- Droppable.
+
+Los modelos físicos se encuentran en `ReplicatedStorage  Bloques`.
+
+El `ChunkRenderer` utiliza esta base de datos para identificar y cargar las plantillas correspondientes.
+
+## 5. Sistema de chunks
+
+Los chunks tienen unas dimensiones de 16 × 16 bloques.
+
+El cliente carga progresivamente los chunks cercanos al jugador.
+
+Características
+
+- Generación progresiva.
+- Carga inicial alrededor del jugador.
+- Renderizado por distancia.
+- Compatibilidad con los bordes parciales del mundo.
+- Actualización de bloques vecinos cuando se destruye o coloca un bloque.
+- Sincronización de bloques rotos y colocados con el servidor.
+
+## 6. Destrucción y colocación
+
+El sistema utiliza RemoteEvents y RemoteFunctions dentro de `ReplicatedStorage  TerrainRemotes`.
+
+Funciones principales
+
+- `BreakBlock` solicita destruir un bloque.
+- `BlockBroken` comunica la destrucción.
+- `GetBrokenBlocks` recupera los bloques destruidos.
+- `PlaceBlock` solicita colocar un bloque.
+- `BlockPlaced` comunica la colocación.
+- `GetChunkData` recupera los datos de un chunk.
+- `BlockFell` comunica la caída de un bloque.
+
+El servidor valida
+
+- Distancia del jugador.
+- Coordenadas.
+- Existencia del bloque.
+- Visibilidad del bloque.
+- Cooldowns.
+- Validez del ID.
+- Espacio disponible para colocar bloques.
+- Adyacencia a otros bloques.
+
+Los bloques rotos y colocados se mantienen en memoria durante la sesión. Todavía no existe persistencia mediante DataStore.
+
+## 7. Sistema de gravedad
+
+Se ha implementado gravedad para
+
+- Sand.
+- Gravel.
+
+Cuando estos bloques pierden el soporte necesario, caen y actualizan su posición.
+
+El servidor comunica los movimientos mediante `BlockFell` y el cliente reproduce el desplazamiento visual mediante TweenService.
+
+## 8. Generación de árboles
+
+Implementación completada.
+
+Los árboles se generan proceduralmente mediante un modelo almacenado en
+
+`ReplicatedStorage  Structures  Tree`
+
+El generador se encuentra en
+
+`ReplicatedStorage  Structures  TreeGenerator`
+
+### Composición del árbol
+
+ Bloque  Cantidad 
+------
+ Trunk  4 
+ Leaves  55 
+ Total  59 
+
+El modelo utiliza un Pivot situado debajo del primer bloque del tronco.
+
+El primer Trunk tiene un desplazamiento vertical de +1 bloque respecto al Pivot.
+
+Por tanto
+
+- Superficie Grass Y = 63.
+- Pivot del árbol Y = 63.
+- Primer Trunk Y = 64.
+- Segundo Trunk Y = 65.
+- Tercer Trunk Y = 66.
+- Cuarto Trunk Y = 67.
+
+### Configuración actual
+
+```lua
+local TREE_DENSITY = 12
+local MIN_TREE_DISTANCE = 8
+local TREE_SEED = 82731
+
+local TREE_BASE_Y = Config.GRASS_Y
+```
+
+### Características técnicas
+
+- Generación determinista.
+- Distribución mediante hash.
+- Separación mínima entre árboles.
+- Compatibilidad con árboles que cruzan los límites de chunks.
+- Cada bloque pertenece a un único chunk.
+- Validación de los límites del mundo.
+- Validación de las piezas del modelo.
+- Comprobación de alineación con la cuadrícula de 4 studs.
+- Compatibilidad con la destrucción y colocación de bloques.
+
+El servidor y el cliente utilizan el mismo `TreeGenerator`, garantizando que ambos conozcan las posiciones de los árboles.
+
+La densidad actual es 12, superior al valor inicial de 5.
+
+## 9. Arquitectura de scripts
+
+### ReplicatedStorage
+
+- `TerrainConfig` — configuración general del mundo.
+- `BlockDatabase` — información e identificadores de bloques.
+- `Bloques` — plantillas físicas de los bloques.
+- `Structures`
+  - `Tree` — modelo del árbol.
+  - `TreeGenerator` — generador procedural de árboles.
+- `TerrainRemotes` — comunicación entre cliente y servidor.
+
+### ServerScriptService
+
+- `TerrainGenerator` — generación lógica del terreno, validación de acciones, gravedad y sincronización.
+
+### StarterPlayer  StarterPlayerScripts
+
+- `ChunkRenderer` — renderizado de chunks, creación de bloques, actualización visual y carga progresiva.
+
+## 10. Configuración de TerrainConfig
+
+Parámetros principales actuales
+
+```lua
+Config.WORLD_SIZE = 1480
+Config.BLOCK_SIZE = 4
+Config.BLOCKS_PER_SIDE = 370
+
+Config.LAYERS = 64
+Config.GRASS_Y = 63
+Config.DIRT_MIN_Y = 60
+Config.DIRT_MAX_Y = 62
+Config.MIXED_LAYER_Y = 59
+Config.MIXED_DIRT_CHANCE = 0.5
+Config.STONE_LAYERS = 59
+Config.DIRT_LAYERS = 3
+Config.GRASS_LAYERS = 1
+
+Config.MAX_BUILD_HEIGHT = 256
+
+Config.CHUNK_SIZE = 16
+Config.SECTION_HEIGHT = 16
+
+Config.RENDER_DISTANCE = 3
+Config.INITIAL_RADIUS = 1
+
+Config.BLOCKS_PER_STEP = 1024
+Config.UPDATE_INTERVAL = 0.15
+Config.RETRY_DELAY = 0.5
+
+Config.BREAK_DISTANCE = 32
+Config.BREAK_COOLDOWN = 0.12
+
+Config.PLACE_DISTANCE = 32
+Config.PLACE_COOLDOWN = 0.12
+
+Config.BASE_HEIGHT = 0.5
+```
+
+## 11. Estado actual y limitaciones
+
+Sistemas implementados
+
+- Generación del terreno.
+- Sistema de chunks.
+- Renderizado progresivo.
+- Destrucción de bloques.
+- Colocación de bloques.
+- Gravedad de Sand y Gravel.
+- Generación procedural de árboles.
+- HUD.
+
+Limitaciones conocidas
+
+- Los cambios del mundo no se guardan mediante DataStore.
+- Los bloques no tienen drops implementados.
+- Las hojas no desaparecen automáticamente al destruir el tronco.
+- Las hojas deben destruirse individualmente.
+- La generación de árboles utiliza una distribución determinista.
+
+## 12. Historial de desarrollo
+
+### Sistema de árboles
+
+- Creación del modelo Tree.
+- Integración de Trunk y Leaves en BlockDatabase.
+- Creación de TreeGenerator.
+- Validación de las 59 piezas del modelo.
+- Corrección de pequeñas desviaciones respecto a la cuadrícula.
+- Corrección del nombre de variable `LeavesCount`.
+- Integración del generador en TerrainGenerator.
+- Integración del generador en ChunkRenderer.
+- Corrección de la altura inicial del árbol `TREE_BASE_Y = Config.GRASS_Y`.
+- Aumento de la densidad de árboles de 5 a 12.
+- Pruebas satisfactorias de generación.
+
+---
+
+## 13. Próximas actualizaciones
+
+Esta sección se actualizará conforme se incorporen nuevos bloques y sistemas.
+
+Para cada nuevo bloque se documentará
+
+- Nombre e ID.
+- Apariencia y modelo.
+- Propiedades en BlockDatabase.
+- Comportamiento.
+- Generación natural, si corresponde.
+- Interacción con otros sistemas.
+- Scripts modificados.
+- Cambios técnicos realizados.
+- Pruebas y estado de implementación.
