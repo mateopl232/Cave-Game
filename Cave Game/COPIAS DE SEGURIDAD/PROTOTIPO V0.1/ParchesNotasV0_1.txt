@@ -1,0 +1,73 @@
+CAVE GAME
+PROTOTIPO 0.1 — NOTAS DE CAMBIOS FECHA 08/12/2026
+
+1. Mundo y terreno
+- Creado un mundo de 512 × 512 studs.
+- Bloques de 4 × 4 × 4 studs.
+- Mundo dividido en 128 × 128 bloques por capa.
+- Generación de 65 capas:
+  - 64 capas de Stone.
+  - 1 capa superior de Grass.
+- Baseplate utilizada como capa de fondo (Bedrock).
+- Spawn configurado sobre la superficie del terreno.
+
+2. Sistema de chunks
+- Mundo dividido en chunks de 16 × 16 bloques.
+- División vertical en secciones de 16 bloques.
+- Generación progresiva de terreno.
+- Carga inicial de chunks cercanos antes de permitir el movimiento.
+- Carga de nuevos chunks al desplazarse por el mundo.
+- Descarga de chunks alejados del jugador.
+- Cola de generación para evitar cargar todo el terreno de golpe.
+- Priorización de chunks cercanos.
+- Renderizado únicamente de bloques con caras expuestas.
+3. Destrucción de bloques
+- Sistema de selección de bloques mediante la mira.
+- Efecto de parpadeo blanco al apuntar a un bloque.
+- Destrucción con clic izquierdo.
+- Tiempo de espera entre destrucciones.
+- Actualización de los bloques vecinos al destruir uno.
+- Sin objetos ni drops al romper bloques.
+
+4. Colocación de bloques
+- Incorporado un sistema de colocación de bloques.
+- Materiales disponibles:
+  - Grass.
+  - Stone.
+  - Planks.
+- Colocación adyacente a otros bloques.
+- Colocación mediante clic derecho.
+- Los bloques colocados se comportan como los bloques naturales.
+- Materiales infinitos.
+- Los bloques colocados pueden destruirse y desaparecen sin generar drops.
+
+5. Inventario y herramientas
+- Integración con la barra de herramientas estándar de Roblox.
+- Herramientas para seleccionar Grass, Stone y Planks.
+- Seleccionar un material cambia el comportamiento del ratón:
+  - Sin herramienta equipada: clic izquierdo destruye.
+  - Con herramienta equipada: clic izquierdo deja de destruir.
+  - Con herramienta equipada: clic derecho coloca el bloque seleccionado.
+  - Al desequipar la herramienta, vuelve a estar disponible la destrucción.
+
+6. Sincronización y rendimiento
+- Separación entre generación local del terreno y gestión del estado en servidor.
+- Comunicación mediante RemoteEvents y RemoteFunctions.
+- Validación de coordenadas y distancias en el servidor.
+- Control de tiempos de destrucción y colocación.
+- Registro de bloques destruidos y colocados.
+- Sincronización de cambios entre jugadores.
+- Gestión de errores durante la generación de chunks.
+
+7. Materiales disponibles
+- Grass
+- Stone
+- Planks
+
+8. Limitaciones conocidas del prototipo
+- Los bloques destruidos y colocados solo se conservan durante la sesión actual.
+- Todavía no hay guardado permanente mediante DataStore.
+- No hay drops ni sistema de recolección.
+- El inventario utiliza materiales infinitos.
+- La generación física del terreno es local al cliente; la sincronización de estado no equivale todavía a una simulación física multijugador autoritativa.
+- El mundo utiliza terreno plano, sin generación de montañas, cuevas ni estructuras.
