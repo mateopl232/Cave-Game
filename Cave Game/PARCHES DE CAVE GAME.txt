@@ -71,3 +71,42 @@ PROTOTIPO 0.1 — NOTAS DE CAMBIOS FECHA 08/12/2026
 - El inventario utiliza materiales infinitos.
 - La generación física del terreno es local al cliente; la sincronización de estado no equivale todavía a una simulación física multijugador autoritativa.
 - El mundo utiliza terreno plano, sin generación de montañas, cuevas ni estructuras.
+
+
+Cave Game — Patch Notes v0.1.1 09/12/2026
+Nueva versión
+ Prototipo v0.1.1
+La versión 0.1.1 amplía la variedad de bloques del mundo y añade nuevas mecánicas al sistema de terreno.
+
+Nuevos bloques
+Trunk
+Sand
+Leaves
+Gravel
+
+Cambios técnicos
+- BlockDatabase: ampliación del registro central de bloques, con identificadores únicos y consulta por ID o nombre.
+- Generación automática de herramientas: las herramientas de bloques se generan a partir de los datos de BlockDatabase, evitando tener que crear cada herramienta manualmente.
+- Sistema de colocación: soporte para seleccionar bloques mediante herramientas y colocarlos en las caras de los bloques del terreno.
+- Sistema de gravedad: Sand y Gravel ahora pueden caer cuando pierden el soporte inferior.
+- Sincronización de gravedad: nuevo RemoteEvent BlockFell para comunicar a los clientes el movimiento de los bloques.
+- Animaciones: los bloques que caen se desplazan mediante TweenService para representar visualmente la caída.
+- Persistencia de sesión: el servidor mantiene el registro de bloques rotos y colocados y transmite los cambios a los clientes.
+- Renderizado por chunks: se mantiene el sistema de generación y actualización local de bloques, incluyendo la actualización de los bloques vecinos.
+Mejoras internas
+- Validación de coordenadas, identificadores y distancias en el servidor.
+- Control de cooldown para evitar peticiones excesivas de colocación y destrucción.
+- Actualización de las secciones de chunks al modificar el terreno.
+- Compatibilidad del sistema de bloques con futuras ampliaciones mediante BlockDatabase.
+Estado del prototipo
+Característica	Estado
+Generación del terreno	Implementada
+Sistema de chunks	Implementado
+Destrucción de bloques	Implementada
+Colocación de bloques	Implementada, con un problema pendiente al iniciar la partida
+Herramientas automáticas	Implementadas
+Gravedad de Sand y Gravel	Implementada
+Animación de caída	Integrada, pendiente de pruebas
+Guardado permanente	No implementado
+
+Nota: Los cambios del mundo se conservan únicamente durante la sesión actual. Todavía no existe persistencia mediante DataStore.
