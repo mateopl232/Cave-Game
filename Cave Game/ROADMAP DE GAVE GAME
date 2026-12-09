@@ -23,4 +23,11 @@ V0.1.7
 -Mejoras del terreno
 -Minerales(aunque no tendran funcion)
 -Prototipo de mesa de crafteo
--droppeo de items de IA
+-droppeo de items de IA(sera un placeholder para ver como funciona el droppeo)
+
+V0.1.8
+-Items
+-Actualizacion al sistema de drops de items
+-Mejoracion de sistema de crafteo
+-Rework a la BBDD de bloques
+-prototipo de inventario
