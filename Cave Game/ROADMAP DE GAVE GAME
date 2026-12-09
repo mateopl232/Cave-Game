@@ -1,0 +1,26 @@
+V0.1.4
+-nuevo sistema generacion terreno
+-Libreria para estructuras naturales
+-Mejora del sistema de spawneo
+-Rework al sistema de render de Chunks( haciendo que renderize primero las filas mas cercanas al jugador)
+-Sistema de FOG. Inicialmente, solo aparecía en superficies iluminadas para ayudar a ocultar el límite de la distancia de renderizado del mundo.
+
+
+V0.1.5
+-nuevos bloques seguramente ladrillos, brote de arbol, nieve
+-nubes volumetricas(esto es una mecanica propia de roblox)
+-la primera IA, seguramente algun animal
+
+V0.1.6
+-Sistema de iluminacion con antorchas
+-Mas IA
+-Mas bloques
+-Liquidos
+-Sistema de romper bloques
+
+V0.1.7
+-Mas escructuras
+-Mejoras del terreno
+-Minerales(aunque no tendran funcion)
+-Prototipo de mesa de crafteo
+-droppeo de items de IA
