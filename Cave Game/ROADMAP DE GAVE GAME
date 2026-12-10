@@ -34,7 +34,7 @@ V0.1.8
 -Items
 -Actualizacion al sistema de drops de items
 -Mejoracion de sistema de crafteo
--Rework a la BBDD de bloques
+-Rework a la BBDD de bloques, entrelazando la tabla/base de datos que tengo de hojas de calculo de google
 -prototipo de inventario
 
 V0.1.9
