@@ -1,0 +1,56 @@
+# CAVE GAME — CHANGELOG
+## Versión V0.1.4
+**Estado: COMPLETADA**
+
+Esta actualización introduce importantes mejoras en la generación del mundo, la gestión de estructuras y el rendimiento del renderizado. También incorpora un sistema atmosférico para mejorar la inmersión y disimular los límites visuales del mundo.
+
+### 1. Nuevo sistema de generación de terreno
+- Se reemplaza el antiguo sistema de generación de alturas por un sistema basado en **ruido Perlin**.
+- Se incorporan diferentes capas de ruido con distintas frecuencias y amplitudes para generar variaciones naturales en el relieve.
+- El terreno ahora presenta colinas y desniveles más suaves y orgánicos, evitando las elevaciones aleatorias y caóticas del sistema anterior.
+- Se mantiene la generación determinista mediante una semilla (`TERRAIN_SEED`), permitiendo obtener el mismo terreno a partir de la misma configuración.
+- Se incorpora un sistema de generación de cuevas mediante **gusanos procedurales (Worm Caves)**.
+- Los gusanos excavan túneles a través del terreno mediante un algoritmo de movimiento aleatorio (*Random Walk / Carvers*).
+- Se añaden diferentes tamaños y longitudes de túneles, además de entradas verticales que conectan algunas cuevas con la superficie.
+- Se optimiza la búsqueda de cuevas limitando las regiones examinadas, reduciendo considerablemente el coste de las consultas.
+
+### 2. Librería de estructuras naturales
+- Se introduce una librería propia para la generación de estructuras naturales.
+- Se implementa el primer generador de árboles (`TreeGenerator`).
+- Los árboles se generan de forma determinista y distribuida por el mundo.
+- Se adapta el posicionamiento de los árboles a la altura real del terreno, evitando que aparezcan flotando o enterrados.
+- Se incorpora compatibilidad con el sistema de cuevas para evitar generar árboles sobre entradas excavadas.
+- Se integra la generación de árboles con el sistema de chunks.
+
+### 3. Mejoras en el sistema de spawneo
+- Se introduce la estructura permanente `SpawnHouse`, que funciona como punto de aparición inicial del jugador.
+- La casa se carga automáticamente desde `ServerStorage` durante la generación del mundo.
+- Se establece su posición en el mundo y se integra con las coordenadas de la cuadrícula de bloques.
+- Se adapta el terreno bajo la estructura para que su propio suelo sustituya los bloques naturales correspondientes.
+- Se implementa un sistema de aparición de jugadores dentro de la casa.
+- Se elimina el `ForceField` al aparecer, manteniendo el comportamiento de juego deseado.
+- Se integra la casa con los sistemas de interacción del mundo:
+  - Destrucción de sus bloques.
+  - Colocación de bloques sobre sus superficies.
+  - Compatibilidad con el sistema de coordenadas y atributos de los bloques.
+
+### 4. Rework del sistema de renderizado de Chunks
+- Se reorganiza el orden de generación y renderizado de los chunks.
+- Se introduce un sistema de prioridad por proximidad al jugador.
+- Los chunks se procesan primero en las filas más cercanas al jugador, priorizando las zonas que se encuentran dentro de su campo de visión y alrededor de su posición.
+- Se mejora la carga inicial del mundo para que las zonas cercanas estén disponibles antes que las más alejadas.
+- Se integra el renderizado con los nuevos sistemas de terreno, cuevas, árboles y SpawnHouse.
+
+### 5. Nuevo sistema de FOG
+- Se introduce un sistema atmosférico mediante `Sky` y `Atmosphere`.
+- La niebla ayuda a disimular el límite de la distancia de renderizado del mundo.
+- Inicialmente, el efecto se plantea para superficies iluminadas, aportando profundidad visual y una transición más natural hacia las zonas lejanas.
+- Se mejora la integración visual entre el terreno visible y las zonas que todavía no han sido renderizadas.
+
+---
+
+**Resumen de la actualización**
+
+La V0.1.4 establece una nueva base para la generación y representación del mundo de CAVE GAME. El terreno ahora cuenta con relieve procedural, cuevas excavadas mediante gusanos, árboles generados naturalmente, una estructura de spawn integrada y un renderizado de chunks que prioriza las zonas cercanas al jugador.
+
+**CAVE GAME — V0.1.4 COMPLETADA.**
