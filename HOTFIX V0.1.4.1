@@ -1,0 +1,35 @@
+# CAVE GAME — PARCHE V0.1.4.1
+
+**Tipo de actualización:** Corrección de errores y optimización  
+**Versión anterior:** V0.1.4  
+**Versión actual:** V0.1.4.1
+
+## CAMBIOS Y MEJORAS
+
+### 1. Optimización del renderizado de chunks
+- Se corrigió el tamaño de los chunks para mantener la generación de **16×16 bloques**.
+- Se mejoró la velocidad de aparición de los chunks cercanos al jugador.
+- Se ajustó el procesamiento de bloques por ciclo.
+- Se mejoró la gestión de trabajos de generación simultáneos.
+- Se optimizó la prioridad de generación para favorecer los chunks más cercanos al jugador.
+- Se mantuvo la reducción del lag durante la generación del terreno.
+
+### 2. Mejoras en el sistema de colocación
+- Se corrigió un error que impedía colocar bloques inmediatamente después de aparecer en el mundo.
+- Se mejoró la detección de bloques interactivos tanto en el terreno como en `SpawnHouse`.
+- Se añadió una espera controlada para obtener los atributos `BlockX`, `BlockY` y `BlockZ` cuando todavía no están disponibles en el cliente.
+- Se mejoró la captura de la cara seleccionada para calcular correctamente la posición del nuevo bloque.
+- Se conservó la comunicación con el servidor mediante `PlaceBlock`.
+
+## CORRECCIONES
+
+- Corregido el comportamiento inconsistente que permitía romper bloques, pero no colocarlos.
+- Corregidos los problemas de inicialización del sistema de colocación.
+- Mejorada la sincronización entre el cliente y los atributos de los bloques replicados.
+- Corregida la lentitud de aparición de los chunks cercanos.
+
+## ESTADO
+
+La generación de chunks y los sistemas de rotura y colocación han sido probados y funcionan correctamente.
+
+**V0.1.4.1 — Actualización de estabilidad y rendimiento.**
