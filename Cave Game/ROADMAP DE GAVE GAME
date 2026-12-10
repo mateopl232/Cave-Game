@@ -32,6 +32,7 @@ V0.1.7
 
 V0.1.8
 -Items
+-Base de Datos de Items y Objetos
 -Actualizacion al sistema de drops de items
 -Mejoracion de sistema de crafteo
 -Rework a la BBDD de bloques, entrelazando la tabla/base de datos que tengo de hojas de calculo de google
