@@ -1,4 +1,6 @@
-V0.1.4 **PUBLICADA 10/12/2026** 
+Que tal el roadmap, analizalo feature por feature
+
+V0.1.4 **IMPLEMENTADA 10/12/2026**
 -nuevo sistema generacion terreno
 -Libreria para estructuras naturales
 -Mejora del sistema de spawneo
@@ -7,7 +9,7 @@ V0.1.4 **PUBLICADA 10/12/2026**
 
 
 V0.1.5(se espera para navidad)
--nuevos bloques: ladrillos, brote de arbol, nieve y bloque de luz
+-nuevos bloques: ladrillos, brote de arbol, nieve y bloque de luz(prototipo/test) flor, Hierbas bajas y alta
 -nubes volumetricas(esto es una mecanica propia de roblox)
 -Sistema de audio. Romper bloques, colocar bloques, andar sobre bloque
 -la primera IA, seguramente algun animal
@@ -21,8 +23,9 @@ V0.1.6
 
 V0.1.7
 -Mas escructuras
--Mejoras del terreno
+-Mejoras del terreno. forma de isla rodeada de un océano infinito, arena en las costas, cuevas y vetas de minerales bajo tierra, sin biomas complejos ni estructuras generadas avanzadas  
 -Minerales(aunque no tendran funcion)
+-Mejora de las cuevas
 -Prototipo de mesa de crafteo
 -droppeo de items de IA(sera un placeholder para ver como funciona el droppeo)
 
@@ -32,3 +35,13 @@ V0.1.8
 -Mejoracion de sistema de crafteo
 -Rework a la BBDD de bloques
 -prototipo de inventario
+
+V0.1.9
+-Items
+-Bloques
+-Rework al sistema de generacion de mundo con la introduccion de seeds y el spawneo de Agua y Lava, montañas, colinas, rios, mar, creacion de dos biomas llamados "Bosque" "Esplanada"V0.1.4 **PUBLICADA 10/12/2026** 
+-nuevo sistema generacion terreno
+-Libreria para estructuras naturales
+-Mejora del sistema de spawneo
+-Rework al sistema de render de Chunks( haciendo que renderize primero las filas mas cercanas al jugador)
+-Sistema de FOG. Inicialmente, solo aparecía en superficies iluminadas para ayudar a ocultar el límite de la distancia de renderizado del mundo.
