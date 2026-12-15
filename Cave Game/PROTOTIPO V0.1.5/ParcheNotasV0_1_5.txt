@@ -1,0 +1,130 @@
+# CAVE GAME — CHANGELOG
+## Versión V0.1.5
+**Estado: COMPLETADA**
+
+La V0.1.5 introduce importantes novedades en CAVE GAME, ampliando las posibilidades de interacción con el mundo y añadiendo los primeros elementos de vida y ambientación dinámica.
+
+Esta actualización incorpora un ciclo completo de día y noche, la primera entidad con inteligencia artificial, un sistema de audio, nuevos bloques y una renovación de la interfaz de usuario. También se han mejorado los sistemas de interacción y colocación de bloques.
+
+### 1. Nuevos bloques
+
+Se amplía la biblioteca de bloques con siete nuevos elementos:
+
+- **Bricks:** nuevo bloque de ladrillos para construcción.
+- **Sapling:** brote de árbol.
+- **Snow:** bloque de nieve.
+- **LayerSnow:** capa de nieve.
+- **LightBlock:** bloque de luz, incorporado como prototipo experimental.
+- **Rose:** nueva flor decorativa.
+- **Dandelion:** nueva flor decorativa.
+
+Se amplía la base de datos de bloques (`BlockDatabase`) para registrar los nuevos elementos, incluyendo sus identificadores, imágenes, propiedades de transparencia, opacidad lumínica y colisiones.
+
+### 2. Sistema atmosférico: nubes
+
+- Se incorporan nubes volumétricas al mundo mediante el objeto nativo `Clouds` de Roblox.
+- Se mejora la ambientación visual del entorno, aportando mayor profundidad al cielo.
+
+### 3. Ciclo de día y noche
+
+Se introduce un sistema dinámico de tiempo que modifica la iluminación del mundo durante el transcurso del ciclo.
+
+Se implementan cuatro fases:
+
+- **Día:** iluminación natural y mayor visibilidad.
+- **Atardecer:** transición progresiva hacia la oscuridad.
+- **Noche:** iluminación reducida y ambiente nocturno.
+- **Amanecer:** transición progresiva hacia la iluminación diurna.
+
+- Se implementa un controlador de ciclo en el servidor.
+- Se sincroniza el tiempo entre los jugadores mediante atributos compartidos.
+- Se introduce un sistema de interpolación para suavizar las transiciones de iluminación.
+- Se actualiza dinámicamente `Lighting.ClockTime`, el brillo, los colores ambientales y la exposición.
+
+### 4. Primera inteligencia artificial: Pig
+
+Se introduce la primera entidad con inteligencia artificial de CAVE GAME: el cerdo.
+
+- Se incorpora el primer animal del juego.
+- Se implementa un sistema de aparición de entidades vinculado al renderizado de chunks.
+- Los cerdos aparecen sobre superficies de hierba que cumplen las condiciones necesarias.
+- Se comprueba que exista espacio suficiente para evitar apariciones dentro de bloques u otros obstáculos.
+- Se evita que aparezcan demasiado cerca del jugador.
+- Se establece una velocidad de movimiento independiente para la entidad.
+- Se implementa un sistema de gestión que mantiene un único cerdo local por jugador.
+- Se integra la aparición y eliminación de entidades con la carga y descarga de chunks.
+
+Esta implementación constituye la primera base para incorporar fauna y otras entidades en futuras versiones.
+
+### 5. Rework de los sistemas de interacción y colocación
+
+Se actualizan `BlockInteraction` y `PlacementController` para mejorar la interacción del jugador con el entorno.
+
+**BlockInteraction:**
+- Se mejora la detección de bloques interactivos.
+- Se incorpora un efecto visual de selección mediante parpadeo blanco.
+- Se restaura la apariencia original del bloque al dejar de seleccionarlo.
+- Se desactiva el efecto de selección cuando el jugador tiene un bloque equipado.
+- Se mantiene la comprobación de distancia de interacción.
+
+**PlacementController:**
+- Se incorpora una previsualización del bloque antes de colocarlo.
+- La previsualización sigue la cara seleccionada del bloque objetivo.
+- Se adapta automáticamente al bloque equipado.
+- Se mejora la detección de las caras y el cálculo de las coordenadas de colocación.
+- Se implementa una espera controlada para recibir los atributos de coordenadas de los bloques replicados.
+- Se mejora la compatibilidad con los bloques de `SpawnHouse`.
+
+### 6. Nuevo sistema de cursor
+
+- Se incorpora un controlador independiente para gestionar el cursor del jugador.
+- Se permite alternar entre cursor bloqueado y cursor libre.
+- Se utiliza la tecla Backquote para cambiar entre ambos estados.
+- Se facilita el acceso a los elementos de la interfaz sin abandonar el modo de juego.
+
+### 7. Nueva HUD e interfaz de usuario
+
+Se introduce una nueva interfaz de usuario para mejorar la presentación de información durante la partida.
+
+- Nueva HUD.
+- Indicador de versión del juego.
+- Medidor de FPS en tiempo real.
+- Iconos visuales para los bloques.
+- Nueva pantalla de carga con barra de progreso animada.
+- Indicadores de estado durante la preparación del mundo.
+
+La pantalla de carga ahora tiene en cuenta tres fases:
+- Preparación del servidor.
+- Generación y renderizado de chunks.
+- Preparación de las entidades.
+
+El jugador accede al mundo una vez completadas las fases de inicialización.
+
+### 8. Nuevo sistema de audio
+
+Se introduce un sistema de sonido para mejorar la respuesta audiovisual del mundo.
+
+- Se incorpora una base de datos de sonidos (`AudioDatabase`).
+- Se añaden sonidos de pasos dependiendo del bloque sobre el que camina el jugador.
+- Se incorporan sonidos al colocar bloques.
+- Se incorporan sonidos al romper bloques.
+- Se ajustan el volumen y la velocidad de reproducción según el material.
+- Se implementa reproducción de audio con emisores espaciales y atenuación por distancia.
+
+### 9. Mejoras técnicas y optimización
+
+- Se amplía la integración del renderizador de chunks con los sistemas de entidades.
+- Se incorpora comunicación entre el renderizador y el sistema de aparición de fauna.
+- Se añade un sistema de seguimiento del progreso de carga inicial del mundo.
+- Se amplía la integración entre la base de datos de bloques y los sistemas de renderizado, colocación e interacción.
+- Se reorganizan diferentes componentes para facilitar la incorporación de nuevas funcionalidades.
+
+---
+
+**Resumen de la actualización**
+
+La V0.1.5 representa un paso importante en la evolución de CAVE GAME. El mundo deja de ser únicamente un entorno procedural y comienza a incorporar sistemas que aportan mayor dinamismo e interactividad.
+
+Con la introducción del ciclo de día y noche, la primera entidad con inteligencia artificial, el sistema de audio y la nueva interfaz, se establece una nueva base para el desarrollo de las próximas funcionalidades.
+
+**CAVE GAME — V0.1.5 COMPLETADA.**
