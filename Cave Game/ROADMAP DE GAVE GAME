@@ -8,7 +8,7 @@ V0.1.4 **IMPLEMENTADA 10/12/2026**
 -Sistema de FOG. Inicialmente, solo aparecía en superficies iluminadas para ayudar a ocultar el límite de la distancia de renderizado del mundo.
 
 
-V0.1.5(se espera para navidad)
+V0.1.5 **IMPLEMENTADA 16/12/2026**
 -nuevos bloques: ladrillos, brote de arbol, bloque de nieve, layer snow, bloque de luz(prototipo/test) Rosa, Dandelion
 -nubes volumetricas(esto es una mecanica propia de roblox)
 -Actualizacion de BlockInteraction y PlacementControler
