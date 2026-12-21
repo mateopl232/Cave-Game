@@ -44,9 +44,4 @@ V0.1.8
 V0.1.9
 -Items
 -Bloques
--Rework al sistema de generacion de mundo con la introduccion de seeds y el spawneo de Agua y Lava, montañas, colinas, rios, mar, creacion de dos biomas llamados "Bosque" "Esplanada"V0.1.4 **PUBLICADA 10/12/2026** 
--nuevo sistema generacion terreno
--Libreria para estructuras naturales
--Mejora del sistema de spawneo
--Rework al sistema de render de Chunks( haciendo que renderize primero las filas mas cercanas al jugador)
--Sistema de FOG. Inicialmente, solo aparecía en superficies iluminadas para ayudar a ocultar el límite de la distancia de renderizado del mundo.
+-Rework al sistema de generacion de mundo con la introduccion de seeds y el spawneo de Agua y Lava, montañas, colinas, rios, mar, creacion de dos biomas llamados "Bosque" "Esplanada"
