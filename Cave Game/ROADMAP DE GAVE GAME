@@ -23,7 +23,7 @@ V0.1.6
 -Mas IA
 -Mas bloques
 -Liquidos
--Sistema de romper bloques
+-creacion del Skin por defecto mediante CharacterModel
 
 V0.1.7
 -Mas escructuras
@@ -31,7 +31,8 @@ V0.1.7
 -Minerales(aunque no tendran funcion)
 -Mejora de las cuevas
 -Prototipo de mesa de crafteo
--droppeo de items de IA(sera un placeholder para ver como funciona el droppeo)
+-droppeo de items de IA y entornos(sera un placeholder para ver como funciona el droppeo, en entornos si droppeara su item correspondiente)
+-Sistema de romper bloques
 
 V0.1.8
 -Items
