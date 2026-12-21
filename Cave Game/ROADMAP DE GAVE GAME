@@ -45,4 +45,7 @@ V0.1.8
 V0.1.9
 -Items
 -Bloques
--Rework al sistema de generacion de mundo con la introduccion de seeds y el spawneo de Agua y Lava, montañas, colinas, rios, mar, creacion de dos biomas llamados "Bosque" "Esplanada"
+-Rework al sistema de generacion de mundo con la introduccion de seeds y el spawneo de Agua y Lava, montañas, colinas, rios, mar, creacion de nuevos biomas, "Bosque", "Taiga", "Desierto", "Tundra", "Esplanadas"
+      -Posiblemente se añada "Pantanos" pero ya se vera
+      -Posiblemente se cree un sistema de cambio de la tonalidad de Grass
+      -Posiblemente se cree un sistema de clima
