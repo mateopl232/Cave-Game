@@ -1,0 +1,107 @@
+# CAVE GAME — CHANGELOG
+## Versión V0.1.6 27/12/2026
+**Estado: COMPLETADA**
+
+La V0.1.6 introduce importantes novedades en los sistemas de iluminación, entidades y generación del mundo de CAVE GAME.
+
+Esta actualización incorpora un sistema de iluminación mediante antorchas, amplía la fauna con nuevos animales, introduce los primeros sistemas de líquidos y mejora considerablemente la distancia de renderizado del mundo.
+
+También se introduce un modelo de personaje predeterminado propio mediante `CharacterModel`.
+
+### 1. Nuevo sistema de iluminación
+
+Se incorpora un sistema de iluminación mediante bloques luminosos, permitiendo iluminar diferentes zonas del mundo.
+
+- Se introduce la antorcha (`Torch`) como nuevo bloque luminoso.
+- Las antorchas pueden colocarse sobre el suelo y las paredes.
+- Se prohíbe su colocación en el techo.
+- Se implementa un sistema de orientación automática dependiendo de la cara del bloque seleccionado.
+- Se integra la antorcha con el sistema de renderizado de chunks.
+- Se amplía la integración con `LightingEngine` para gestionar la propagación de luz.
+
+### 2. Rework del sistema de IA y nuevas entidades
+
+Se introduce una nueva arquitectura general para gestionar entidades y NPC, sustituyendo el anterior sistema individual de aparición del cerdo.
+
+**Nuevos animales:**
+
+- **Pig:** se actualiza el modelo del cerdo y se incorporan nuevas animaciones.
+- **Cow:** se introduce la vaca como nueva entidad.
+- **Sheep:** se introduce la oveja como nueva entidad.
+- **Chicken:** se introduce la gallina como nueva entidad.
+
+**Nuevos sistemas técnicos:**
+
+- Se introduce `MobDatabase`, una base de datos centralizada para registrar las entidades, sus identificadores, tipos, salud, velocidad y comportamiento.
+- Se incorpora `MobService` para gestionar la creación, identificación y estado de los NPC.
+- Se implementa `AnimalSpawner` para controlar la aparición de animales en el mundo.
+- Se desarrolla `AnimalAI`, encargado de gestionar el comportamiento y movimiento de los animales.
+- Se implementan comportamientos pasivos para las primeras entidades.
+- Se incorporan sistemas de movimiento, colisiones, separación entre animales y reproducción de animaciones.
+- Se introduce un sistema de gestión de entidades vinculado a la carga y descarga de chunks.
+- Se implementa un sistema de suavizado visual de movimiento mediante `MobSmoother`.
+
+### 3. Nuevos bloques
+
+Se incorporan tres nuevos bloques a la biblioteca de CAVE GAME:
+
+- **Torch (ID 18):** antorcha utilizada para iluminar el entorno.
+- **WaterBlock (ID 19):** fuente de agua.
+- **LavaBlock (ID 20):** fuente de lava que emite luz.
+
+Se amplía `BlockDatabase` para registrar los nuevos bloques y sus propiedades de transparencia, opacidad lumínica y colisiones.
+
+### 4. Nuevo sistema de líquidos
+
+Se introduce un sistema de líquidos con dos tipos: agua y lava.
+
+Su comportamiento toma como referencia el sistema de líquidos de Minecraft clásico y el funcionamiento de `WaterTerrain` de Roblox.
+
+**Características de propagación:**
+
+- El agua y la lava se propagan desde sus respectivos bloques fuente.
+- Los líquidos pueden propagarse lateralmente y hacia abajo.
+- La propagación nunca se realiza hacia arriba.
+- La altura de propagación lateral queda determinada por la altura del bloque fuente.
+- Los bloques sólidos impiden que los líquidos atraviesen sus superficies.
+- Se permite la propagación continua por los espacios disponibles del mundo.
+
+**Características adicionales:**
+
+- Se incorporan controladores independientes para gestionar los líquidos.
+- Se implementa un sistema de representación de superficies para agua y lava.
+- Se introduce compatibilidad con el comportamiento de natación e inmersión del personaje.
+- Se incorpora un sistema de audio ambiental para las fuentes de lava.
+
+### 5. Nuevo modelo de personaje: CharacterModel
+
+Se introduce un modelo de personaje predeterminado propio para CAVE GAME.
+
+- Se implementa `CharacterModel` como modelo visual predeterminado del jugador.
+- Se establece una apariencia propia para los personajes, independiente de los avatares convencionales de Roblox.
+
+### 6. Rework y optimización del sistema ChunkRenderer
+
+Se realizan importantes modificaciones en el sistema de renderizado de chunks para ampliar la distancia de visualización del mundo.
+
+- Se aumenta la distancia de renderizado de **3 a 16 chunks**.
+- Se mantiene el tamaño de chunk de 16 × 16 bloques.
+- Se conserva el radio inicial de carga de 1 chunk.
+- Se mejora la integración entre el renderizador y los nuevos sistemas de entidades.
+- Se incorpora compatibilidad con los nuevos bloques y sus propiedades.
+- Se integra la representación y orientación de las antorchas.
+- Se amplía la gestión de carga, descarga y actualización de chunks.
+
+---
+
+### Resumen de la actualización
+
+La V0.1.6 representa un importante avance en la evolución de CAVE GAME.
+
+Mientras que la V0.1.5 introdujo los primeros elementos de vida mediante el cerdo y los sistemas de ambientación, esta actualización amplía considerablemente esas posibilidades con una arquitectura general de entidades, nuevos animales, iluminación mediante antorchas y propagación de líquidos.
+
+También se amplía considerablemente la distancia de renderizado, pasando de 3 a 16 chunks, permitiendo visualizar una mayor extensión del mundo.
+
+Con estas mejoras, CAVE GAME continúa evolucionando hacia una experiencia cada vez más cercana a las primeras etapas de desarrollo de Minecraft.
+
+**CAVE GAME — V0.1.6 COMPLETADA.**
