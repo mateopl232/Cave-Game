@@ -27,7 +27,10 @@ V0.1.6 **IMPLEMENTADA 27/12/2026**
 
 V0.1.7
 -Mas escructuras
--Mejoras del terreno. forma de isla rodeada de un océano infinito, arena en las costas, cuevas y vetas de minerales bajo tierra, sin biomas complejos ni estructuras generadas avanzadas  
+-Mejoras del terreno. forma de isla rodeada de un océano infinito, arena en las costas, cuevas y vetas de minerales bajo tierra, sin biomas complejos ni estructuras generadas avanzadas.
+      • Tamaño de la Baseplate (base del mundo): 2048, 20, 2048. 
+      • Altura máxima de generación: Aumentar el límite actual (64–70) a 128 bloques.
+      * Actualizar la generación del mundo inspirándose en Minecraft Infdev, manteniendo el mapa finito en forma de isla, modificando únicamente los scripts ya existentes y entregando los códigos completos para su reemplazo directo.
 -Minerales(aunque no tendran funcion)
 -Mejora de las cuevas
 -Prototipo de mesa de crafteo
