@@ -1,0 +1,48 @@
+¿Qué es Cave Game?
+Cave Game es un proyecto desarrollado en Roblox que busca recrear y ampliar la experiencia de las primeras versiones de Minecraft, especialmente la etapa conocida como Cave Game y los primeros prototipos de Minecraft.
+
+Su objetivo no es simplemente crear otro juego de supervivencia con bloques, sino recuperar la identidad de aquella primera etapa: un mundo de bloques, exploración, cuevas, terreno generado proceduralmente y una estética sencilla, con mecánicas que se van incorporando progresivamente.
+
+El proyecto toma como referencia el Minecraft más primitivo, pero aprovecha las posibilidades de Roblox para desarrollar sistemas propios, mejorar el rendimiento y añadir características que encajen con esa visión.
+Desarrollo del proyecto
+Cave Game ha evolucionado progresivamente desde una base sencilla de construcción de terreno hasta una estructura mucho más compleja, con generación procedural, iluminación, entidades, líquidos y renderizado por chunks.
+V0.1.0 – V0.1.3: Los primeros prototipos
+
+Etapa centrada en establecer las bases del juego: bloques, terreno, interacción con el mundo y primeros sistemas fundamentales. Se construyó la estructura inicial sobre la que se desarrollarían las siguientes versiones.
+V0.1.4: Generación del mundo
+
+Una de las primeras grandes transformaciones. Se incorporaron terrenos generados mediante ruido Perlin, cuevas con generación tipo gusano, árboles, una estructura de aparición y un sistema de renderizado por chunks.
+V0.1.5: Ambientación y vida
+
+El mundo comenzó a sentirse más vivo. Llegaron el ciclo día y noche, las nubes volumétricas de Roblox, el primer cerdo con comportamiento propio, nuevos bloques, sonidos, mejoras de interacción y una interfaz más completa.
+V0.1.6: Un mundo más complejo
+
+Se amplió el sistema de entidades con cerdos, vacas, ovejas y gallinas. También llegaron las antorchas, la iluminación, el agua, la lava y una optimización importante del ChunkRenderer, aumentando la distancia de renderizado de 3 a 16 chunks.
+Evolución técnica
+Uno de los aspectos más importantes del desarrollo ha sido la transformación de la arquitectura interna.
+Sistema	Evolución
+Terreno	De bloques básicos a generación procedural con Perlin.
+Cuevas	Generación mediante recorridos aleatorios tipo gusano.
+Chunks	Renderizado y carga progresiva del mundo.
+Entidades	De un primer sistema para cerdos a una arquitectura general de animales.
+Iluminación	Incorporación de antorchas y bloques emisores de luz.
+Líquidos	Sistemas de agua y lava con propagación.
+Rendimiento	Optimización del renderizado y ampliación de distancia.
+La evolución no se limita a añadir contenido. También se ha trabajado en separar responsabilidades entre scripts, mejorar la gestión de entidades y evitar que la generación del mundo provoque problemas de rendimiento.
+Filosofía del proyecto
+Cave Game tiene tres principios fundamentales:
+1. Fidelidad a los orígenes: mantener la identidad visual y jugable de los primeros Minecraft, sin convertirlo en una recreación de las versiones modernas.
+2. Desarrollo progresivo: introducir mecánicas poco a poco, construyendo primero los sistemas fundamentales antes de añadir características más ambiciosas.
+3. Experimentación: recuperar ideas antiguas, características descartadas o mecánicas que Minecraft dejó de desarrollar, siempre que encajen con la identidad del proyecto.
+Esto último abre la posibilidad de incorporar elementos como el Quiver o las Ruby, que has planteado para etapas posteriores, como Alpha o Beta, en lugar de introducirlos prematuramente en los prototipos.
+¿En qué punto se encuentra Cave Game?
+V0.1.6 completada
+Cave Game ha pasado de ser un prototipo centrado en colocar y generar bloques a convertirse en una base técnica mucho más completa.
+
+Actualmente dispone de generación procedural, cuevas, vegetación, ciclo día y noche, animales, iluminación, líquidos y un sistema de chunks con una distancia de renderizado considerablemente mayor.
+
+Sin embargo, todavía es importante distinguir entre tener una base técnica y disponer de un juego completo. Las versiones 0.1.x están construyendo los fundamentos sobre los que se apoyarán las futuras etapas de desarrollo.
+
+Mi valoración: lo más interesante de Cave Game es que está siguiendo una evolución parecida a la de un proyecto de desarrollo temprano: primero el terreno, después la generación del mundo, luego la ambientación y finalmente sistemas más complejos de interacción. La V0.1.6 representa un salto importante porque ya no estás trabajando únicamente en bloques individuales, sino en sistemas que interactúan entre sí.
+
+En definitiva, Cave Game es una reinterpretación de los orígenes de Minecraft, desarrollada en Roblox, que busca conservar su sencillez y experimentar con las posibilidades que aquella primera etapa dejó abiertas.
